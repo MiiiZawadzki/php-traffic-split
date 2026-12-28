@@ -16,7 +16,7 @@ final class WeightedGatewayTest extends TestCase
 {
     public function test_gateway_returns_correct_gateway(): void
     {
-        $gateway = $this->createMock(PaymentGatewayInterface::class);
+        $gateway = $this->createStub(PaymentGatewayInterface::class);
         $weightedGateway = new WeightedGateway($gateway, new TrafficWeight(10));
 
         $this->assertSame($gateway, $weightedGateway->getGateway());
@@ -25,7 +25,7 @@ final class WeightedGatewayTest extends TestCase
     public function test_gateway_returns_correct_weight(): void
     {
         $weight = random_int(1, 100);
-        $gateway = $this->createMock(PaymentGatewayInterface::class);
+        $gateway = $this->createStub(PaymentGatewayInterface::class);
         $weightedGateway = new WeightedGateway($gateway, new TrafficWeight($weight));
 
         $this->assertEquals($weight, $weightedGateway->getWeight()->toInt());

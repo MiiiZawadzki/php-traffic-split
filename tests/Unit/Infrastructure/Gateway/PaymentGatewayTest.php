@@ -45,7 +45,7 @@ final class PaymentGatewayTest extends TestCase
 
     public function test_payment_gateway_should_increment_load(): void
     {
-        $payment = $this->createMock(PaymentInterface::class);
+        $payment = $this->createStub(PaymentInterface::class);
         $paymentGateway = new PaymentGateway("Test Gateway");
 
         $this->assertEquals(0, $paymentGateway->getTrafficLoad());
