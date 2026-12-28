@@ -4,7 +4,7 @@ The Payment Traffic Split System is a simple PHP application written in pure PHP
 
 The application focuses on remaining easy to maintain and test, using the fundamentals of DDD (Domain-Driven Design), TDD (Test-Driven Development), design patterns, and principles of good programming and clean code.
 
-The traffic distribution (split) algorithm is retrieved using a simple Dependency Injection Container, allowing implementations to be easily swapped. Currently, 2 algorithms have been implemented:
+The traffic distribution (split) algorithm is injected through the constructor and wired up in a simple Dependency Injection Container, allowing implementations to be easily swapped. Currently, 2 algorithms have been implemented:
 * **Weighted Strategy** - Algorithm that distributes traffic according to weights assigned to specific gateways.
   <img width="1681" alt="weighted_equal" src="https://github.com/user-attachments/assets/40f11763-ef20-41bc-bc85-258d7e83d253" />
 
@@ -39,8 +39,8 @@ Running the Application:
 
 To run tests:
 * Navigate to root project directory.
-* Run in command line: `./vendor/bin/phpunit tests/unit` to execute unit tests.
-* Run in command line: `./vendor/bin/phpunit tests/integration` to execute integration tests.
+* Run in command line: `./vendor/bin/phpunit tests/Unit` to execute unit tests.
+* Run in command line: `./vendor/bin/phpunit tests/Integration` to execute integration tests.
 * Or run in command line: `./vendor/bin/phpunit tests` to execute all tests.
 
 
