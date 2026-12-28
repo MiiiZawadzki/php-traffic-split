@@ -34,7 +34,14 @@ function initSimulation(SplitStrategyInterface $strategy, array $gateways, strin
 
     $service = $container->make(PaymentService::class);
 
-    for ($i = 0; $i < 100; $i++) {
+    $paymentGateways = array_map(
+        fn($gateway) => $gateway instanceof WeightedGateway ? $gateway->getGateway() : $gateway,
+        $gateways
+    );
+    $initialLoads = array_map(fn(PaymentGateway $gateway) => $gateway->getTrafficLoad(), $paymentGateways);
+    $paymentsCount = 100;
+
+    for ($i = 0; $i < $paymentsCount; $i++) {
         $payment = new Payment(
             new PaymentId(uniqid()),
             new Money(10)
@@ -43,18 +50,18 @@ function initSimulation(SplitStrategyInterface $strategy, array $gateways, strin
     }
 
     $results[$name] = array_map(
-        function ($gateway) {
-            $newGateway = $gateway;
-            if ($gateway instanceof WeightedGateway) {
-                $newGateway = $gateway->getGateway();
-            }
+        function (PaymentGateway $gateway, int $initialLoad) use ($paymentsCount) {
+            // Count only payments routed in this simulation, not the load the gateway started with
+            $count = $gateway->getTrafficLoad() - $initialLoad;
+
             return [
-                'name' => $newGateway->getName(),
-                'count' => $newGateway->getTrafficLoad(),
-                'percent' => $newGateway->getTrafficLoad() . "%"
+                'name' => $gateway->getName(),
+                'count' => $count,
+                'percent' => round($count / $paymentsCount * 100) . "%"
             ];
         },
-        $gateways
+        $paymentGateways,
+        $initialLoads
     );
 }
 
@@ -89,7 +96,7 @@ initSimulation(
         new PaymentGateway('Gateway 3'),
         new PaymentGateway('Gateway 4'),
     ],
-    "Least Loaded Traffic Strategy (Gateway 1 is max loaded)",
+    "Least Loaded Traffic Strategy (Gateway 1 starts with a load of 50)",
     $results
 );
 

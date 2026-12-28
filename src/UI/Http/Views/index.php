@@ -43,10 +43,12 @@
             width: 100%;
             background-color: #ddd;
             border-radius: 6px;
+            min-height: 24px;
             overflow: hidden;
         }
 
         .bar {
+            box-sizing: border-box;
             height: 24px;
             color: white;
             padding-left: 10px;
@@ -63,9 +65,11 @@
         <div class="gateway">
             <p><?= htmlspecialchars($result['name']) ?> (<?= $result['percent'] ?>)</p>
             <div class="bar-container">
-                <div class="bar" style="width: <?= $result['percent'] ?>;">
-                    <?= $result['percent'] ?>
-                </div>
+                <?php if ($result['count'] > 0): ?>
+                    <div class="bar" style="width: <?= $result['percent'] ?>;">
+                        <?= $result['percent'] ?>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
     <?php endforeach; ?>
