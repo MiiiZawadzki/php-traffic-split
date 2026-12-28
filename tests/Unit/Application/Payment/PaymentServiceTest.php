@@ -16,7 +16,7 @@ final class PaymentServiceTest extends TestCase
 {
     public function test_gateway_returns_correct_gateway(): void
     {
-        $payment = $this->createMock(PaymentInterface::class);
+        $payment = $this->createStub(PaymentInterface::class);
         $splitter = $this->createMock(TrafficSplit::class);
 
         $splitter->expects($this->once())

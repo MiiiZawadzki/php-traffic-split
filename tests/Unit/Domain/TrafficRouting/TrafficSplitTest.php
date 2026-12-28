@@ -9,7 +9,6 @@ use Src\Domain\Payment\PaymentGatewayInterface;
 use Src\Domain\Payment\PaymentInterface;
 use Src\Domain\TrafficRouting\SplitStrategyInterface;
 use Src\Domain\TrafficRouting\TrafficSplit;
-use Src\Infrastructure\DependencyInjection\Container;
 
 #[CoversClass(TrafficSplit::class)]
 #[Group('traffic_routing')]
@@ -18,7 +17,7 @@ final class TrafficSplitTest extends TestCase
 {
     public function test_splits_payment_to_selected_gateway(): void
     {
-        $payment = $this->createMock(PaymentInterface::class);
+        $payment = $this->createStub(PaymentInterface::class);
 
         $gateway = $this->createMock(PaymentGatewayInterface::class);
         $gateway->expects($this->once())
@@ -26,12 +25,12 @@ final class TrafficSplitTest extends TestCase
             ->with($payment);
 
         $strategy = $this->createMock(SplitStrategyInterface::class);
-        $strategy->method('selectGateway')->willReturn($gateway);
+        $strategy->expects($this->once())
+            ->method('selectGateway')
+            ->with([$gateway])
+            ->willReturn($gateway);
 
-        $container = Container::getInstance();
-        $container->bind(SplitStrategyInterface::class, fn() => $strategy);
-
-        $router = new TrafficSplit([$gateway]);
+        $router = new TrafficSplit([$gateway], $strategy);
         $router->handlePayment($payment);
     }
 }

@@ -26,7 +26,7 @@ final class ContainerTest extends TestCase
     {
         $container = Container::getInstance();
 
-        $service = $this->createMock(PaymentGatewayInterface::class);
+        $service = $this->createStub(PaymentGatewayInterface::class);
 
         $container->bind(PaymentGatewayInterface::class, fn() => $service);
 

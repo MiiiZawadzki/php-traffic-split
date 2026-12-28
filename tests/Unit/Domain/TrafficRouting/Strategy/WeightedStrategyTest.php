@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Domain\TrafficRouting\Strategy;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -18,8 +19,8 @@ final class WeightedStrategyTest extends TestCase
 {
     public function test_strategy_selects_gateway_based_on_weights(): void
     {
-        $paymentGatewayA = $this->createMock(PaymentGatewayInterface::class);
-        $paymentGatewayB = $this->createMock(PaymentGatewayInterface::class);
+        $paymentGatewayA = $this->createStub(PaymentGatewayInterface::class);
+        $paymentGatewayB = $this->createStub(PaymentGatewayInterface::class);
 
         $weightedGateways = [
             new WeightedGateway($paymentGatewayA, new TrafficWeight(90)),
@@ -41,5 +42,24 @@ final class WeightedStrategyTest extends TestCase
         }
 
         $this->assertGreaterThan($selectedB, $selectedA);
+    }
+
+    public function test_strategy_should_not_allow_empty_gateways(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('At least one gateway with a weight greater than 0 is required');
+
+        (new WeightedStrategy())->selectGateway([]);
+    }
+
+    public function test_strategy_should_not_allow_only_zero_weights(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('At least one gateway with a weight greater than 0 is required');
+
+        (new WeightedStrategy())->selectGateway([
+            new WeightedGateway($this->createStub(PaymentGatewayInterface::class), new TrafficWeight(0)),
+            new WeightedGateway($this->createStub(PaymentGatewayInterface::class), new TrafficWeight(0)),
+        ]);
     }
 }

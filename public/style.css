@@ -1,0 +1,147 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    padding: 3rem 1rem;
+    background: #0c141d;
+    color: #f2f5f8;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+    max-width: 62rem;
+    margin: 0 auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+
+h2 {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+}
+
+header p, .source span {
+    color: #9dabba;
+}
+
+header p {
+    margin: .5rem 0 2rem;
+    font-size: 1.125rem;
+}
+
+section {
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid #243241;
+}
+
+.flow {
+    display: grid;
+    grid-template-columns: auto 1fr 14rem;
+    align-items: center;
+}
+
+.source {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 1rem;
+    border-right: 8px solid #f2f5f8;
+    line-height: 1.2;
+    text-align: right;
+}
+
+.source strong {
+    font-size: 2.25rem;
+}
+
+.source span {
+    font-size: .875rem;
+}
+
+svg {
+    display: block;
+    width: 100%;
+}
+
+path {
+    fill: none;
+    stroke: var(--color);
+    vector-effect: non-scaling-stroke;
+}
+
+.stream {
+    stroke-opacity: .45;
+}
+
+.dots {
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 0 var(--gap);
+    filter: brightness(1.7);
+    animation: move linear infinite;
+}
+
+.gateway {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gateway i {
+    width: 6px;
+    min-height: 6px;
+    background: var(--color);
+}
+
+.gateway strong {
+    margin-left: auto;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes move {
+    from {
+        stroke-dashoffset: var(--gap);
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dots {
+        animation: none;
+    }
+}
+
+@media (max-width: 40rem) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .flow {
+        grid-template-columns: auto 1fr 9.5rem;
+    }
+
+    .source {
+        padding-right: .5rem;
+    }
+
+    .source strong {
+        font-size: 1.5rem;
+    }
+
+    .gateway {
+        gap: .5rem;
+    }
+
+    .gateway strong {
+        font-size: 1.125rem;
+    }
+}

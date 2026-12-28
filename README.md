@@ -1,15 +1,17 @@
 # PHP Payment Traffic Split
 
+![Simulation page showing how 100 payments are split between gateways](docs/images/overview.png)
+
 The Payment Traffic Split System is a simple PHP application written in pure PHP (without any PHP framework), offering the ability to route transactions between several payment gateways and change the traffic split algorithm easily.
 
 The application focuses on remaining easy to maintain and test, using the fundamentals of DDD (Domain-Driven Design), TDD (Test-Driven Development), design patterns, and principles of good programming and clean code.
 
-The traffic distribution (split) algorithm is retrieved using a simple Dependency Injection Container, allowing implementations to be easily swapped. Currently, 2 algorithms have been implemented:
+The traffic distribution (split) algorithm is injected through the constructor and wired up in a simple Dependency Injection Container, allowing implementations to be easily swapped. Currently, 2 algorithms have been implemented:
 * **Weighted Strategy** - Algorithm that distributes traffic according to weights assigned to specific gateways.
-  <img width="1681" alt="weighted_equal" src="https://github.com/user-attachments/assets/40f11763-ef20-41bc-bc85-258d7e83d253" />
+  ![Weighted strategy: gateways weighted 75%, 10% and 15%](docs/images/weighted.png)
 
 * **Least Loaded Strategy** - Algorithm that distributes traffic according to the current load of the gateways, so that traffic is routed to gateways that currently do not have a high load.
-  <img width="1681" alt="least_loaded" src="https://github.com/user-attachments/assets/15938743-ec6c-4118-96c5-16cb58a0a0e8" />
+  ![Least loaded strategy: Gateway 1 starts with a load of 50 and receives no payments](docs/images/least-loaded.png)
 
 ## Architecture and Project Structure
 
@@ -18,6 +20,7 @@ The application has a simple architecture based on DDD fundamentals. I didn't wa
 ![architecture_diagram](https://github.com/user-attachments/assets/b164acf6-a6d4-4448-bd7f-178a50cb0c4f)
 
 The application has a rather typical structure:
+* `/docs` folder contains images used in this README.
 * `/public` folder is the entry point for the application via web (HTTP).
 * `/src` folder contains all the logic, including the domain, application, infrastructure, and UI layers.
 * `/tests` folder contains unit and integration tests.
@@ -35,12 +38,14 @@ Running the Application:
 ```
 4. Navigate to the application URL (e.g. `localhost:8000`).
 
+The page simulates 100 payments for each strategy and shows how they flow to the gateways. The weighted strategy picks gateways randomly, so its results change slightly on every refresh.
+
 ## Tests
 
 To run tests:
 * Navigate to root project directory.
-* Run in command line: `./vendor/bin/phpunit tests/unit` to execute unit tests.
-* Run in command line: `./vendor/bin/phpunit tests/integration` to execute integration tests.
+* Run in command line: `./vendor/bin/phpunit tests/Unit` to execute unit tests.
+* Run in command line: `./vendor/bin/phpunit tests/Integration` to execute integration tests.
 * Or run in command line: `./vendor/bin/phpunit tests` to execute all tests.
 
 

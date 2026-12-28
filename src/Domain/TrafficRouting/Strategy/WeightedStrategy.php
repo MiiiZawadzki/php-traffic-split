@@ -2,7 +2,8 @@
 
 namespace Src\Domain\TrafficRouting\Strategy;
 
-use PHPUnit\Framework\Exception;
+use InvalidArgumentException;
+use LogicException;
 use Src\Domain\Payment\PaymentGatewayInterface;
 use Src\Domain\TrafficRouting\SplitStrategyInterface;
 use Src\Domain\TrafficRouting\WeightedGateway;
@@ -12,6 +13,7 @@ final class WeightedStrategy implements SplitStrategyInterface
     /**
      * @param array $gateways
      * @return PaymentGatewayInterface
+     * @throws InvalidArgumentException
      */
     public function selectGateway(array $gateways): PaymentGatewayInterface
     {
@@ -21,6 +23,11 @@ final class WeightedStrategy implements SplitStrategyInterface
                 $gateways
             )
         );
+
+        if ($totalWeight <= 0) {
+            throw new InvalidArgumentException('At least one gateway with a weight greater than 0 is required');
+        }
+
         $rand = rand(1, $totalWeight);
         $cumulative = 0;
 
@@ -31,6 +38,6 @@ final class WeightedStrategy implements SplitStrategyInterface
             }
         }
 
-        throw new Exception(self::class . " Algorithm error");
+        throw new LogicException(self::class . " Algorithm error");
     }
 }

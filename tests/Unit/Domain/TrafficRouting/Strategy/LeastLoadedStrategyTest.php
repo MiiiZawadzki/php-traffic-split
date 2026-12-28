@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Domain\TrafficRouting\Strategy;
 
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -42,5 +43,13 @@ final class LeastLoadedStrategyTest extends TestCase
 
         $this->assertEquals(5, $selectedA);
         $this->assertEquals(0, $selectedB);
+    }
+
+    public function test_strategy_should_not_allow_empty_gateways(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage('At least one gateway is required');
+
+        (new LeastLoadedStrategy())->selectGateway([]);
     }
 }
