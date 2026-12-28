@@ -23,9 +23,16 @@ function initSimulation(SplitStrategyInterface $strategy, array $gateways, strin
     $container = Container::getInstance();
     $container->bind(SplitStrategyInterface::class, fn() => $strategy);
 
-    $splitter = new TrafficSplit($gateways);
+    $container->bind(
+        TrafficSplit::class,
+        fn(Container $container) => new TrafficSplit($gateways, $container->make(SplitStrategyInterface::class))
+    );
+    $container->bind(
+        PaymentService::class,
+        fn(Container $container) => new PaymentService($container->make(TrafficSplit::class))
+    );
 
-    $service = new PaymentService($splitter);
+    $service = $container->make(PaymentService::class);
 
     for ($i = 0; $i < 100; $i++) {
         $payment = new Payment(
